@@ -40,9 +40,10 @@ case "$mode" in
         exec su -s /bin/sh -c '/opt/smokeping/bin/smokeping --nodaemon' smokeping
         ;;
     smokeping)
-        # `docker run smokeping smokeping --check` -> run as smokeping user
+        # `docker run smokeping smokeping --check` -> run as smokeping user.
+        # Preserve Docker argv exactly; do not reparse it through a shell string.
         shift
-        exec su -s /bin/sh -c "/opt/smokeping/bin/smokeping $*" smokeping
+        exec su -s /bin/sh -c 'exec "$@"' -- smokeping smokeping /opt/smokeping/bin/smokeping "$@"
         ;;
     *)
         exec "$@"

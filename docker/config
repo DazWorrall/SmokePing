@@ -1,0 +1,85 @@
+*** General ***
+
+owner    = SmokePing Container
+contact  = nobody@example.invalid
+mailhost = localhost
+sendmail = /usr/sbin/sendmail
+# NOTE: do not put the Image Cache below cgi-bin
+# since all files under cgi-bin will be executed ... this is not
+# good for images.
+imgcache = /opt/smokeping/cache
+imgurl   = cache
+datadir  = /opt/smokeping/data
+piddir   = /opt/smokeping/var
+cgiurl   = http://localhost/smokeping.cgi
+smokemail = /opt/smokeping/etc/smokemail.dist
+tmail = /opt/smokeping/etc/tmail.dist
+# specify this to get syslog logging
+syslogfacility = local0
+# each probe is now run in its own process
+# disable this to revert to the old behaviour
+# concurrentprobes = no
+
+*** Database ***
+
+step     = 300
+pings    = 20
+
+# consfn mrhb steps total
+
+AVERAGE  0.5   1  28800
+AVERAGE  0.5  12   9600
+    MIN  0.5  12   9600
+    MAX  0.5  12   9600
+AVERAGE  0.5 144   2400
+    MAX  0.5 144   2400
+    MIN  0.5 144   2400
+
+*** Presentation ***
+
+template = /opt/smokeping/etc/basepage.html.dist
+htmltitle = yes
+graphborders = no
+# If enabled, treat all filter menu queries as literal strings instead of regex
+literalsearch = no
+
++ overview
+
+width = 600
+height = 50
+range = 10h
+
++ detail
+
+width = 600
+height = 200
+unison_tolerance = 2
+
+"Last 3 Hours"    3h
+"Last 30 Hours"   30h
+"Last 10 Days"    10d
+"Last 360 Days"   360d
+
+*** Probes ***
+
++ FPing
+
+binary = /usr/sbin/fping
+
+*** Targets ***
+
+probe = FPing
+
+menu = Top
+title = SmokePing Container
+remark = Welcome to SmokePing. This container ships a safe localhost target by default; mount /opt/smokeping/etc/config to monitor your own hosts.
+
++ Local
+menu = Local
+title = Local targets
+
+++ localhost
+
+menu = localhost
+title = localhost
+host = localhost
